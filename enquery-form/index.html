@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Early Access – Aagento</title>
+  <meta name="description" content="Get in touch with Aagento for bridge engineering solutions. Request early access or ask us anything.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a href="../index.html">
+        <img src="../assets/FINAL LOGO NEW.png" alt="Aagento logo">
+      </a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <ul class="navbar-links">
+          <li><a href="../index.html#capabilities">Capabilities</a></li>
+          <li><a href="../index.html#workflow-section">Workflow</a></li>
+          <li><a href="../index.html#about">About</a></li>
+        </ul>
+      </div>
+      <a href="../index.html" class="navbar-cta" >Get Started</a>
+    </div>
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html#capabilities" class="mobile-nav-link">Capabilities</a></li>
+      <li><a href="../index.html#workflow-section" class="mobile-nav-link">Workflow</a></li>
+      <li><a href="../index.html#about" class="mobile-nav-link">About</a></li>
+    </ul>
+    <a href="../index.html" class="navbar-cta mobile-cta">Get Started</a>
+  </div>
+
+  <main class="eq-main">
+
+    <!-- Left panel -->
+    <div class="eq-left">
+      <div class="eq-left-inner">
+        <!-- <h1 class="eq-heading">Connect with Us for <br>Bridge-Ready Solutions</h1>
+        <p class="eq-sub">Use our contact form for all information requests or reach us directly on the details below.</p> -->
+
+        <div class="eq-contact-chips">
+          <!-- <a href="mailto:hello@aagento.ai" class="eq-chip">
+            <span class="eq-chip-icon">✉</span>
+            hello@aagento.ai
+          </a>
+          <a href="tel:+919354915060" class="eq-chip">
+            <span class="eq-chip-icon">📞</span>
+            +91 93549 15060
+          </a> -->
+        </div>
+
+        <!-- Illustration -->
+        <div class="eq-illustration"  > 
+          <img class="eq-img" src="../assets/form-image.jpeg" alt="" >
+        </div>
+      </div>
+    </div>
+
+        <!-- Right panel — form card -->
+    <div class="eq-right">
+      <div class="eq-card" id="eq-card">
+        <div class="eq-card-header">
+          <h2>Contact Us</h2>
+          <p>Got a question? We would love to hear from you.</p>
+        </div>
+
+        <form class="eq-form" id="eq-form" novalidate>
+          <div class="eq-row">
+            <div class="eq-field">
+              <label for="firstName">First Name <span class="req">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="Enter Your First Name" required>
+            </div>
+            <div class="eq-field">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Enter Your Last Name">
+            </div>
+          </div>
+
+          <div class="eq-row">
+            <div class="eq-field">
+              <label for="email">Email <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="Enter Your Email Address" required>
+            </div>
+            <div class="eq-field">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="Enter Your Phone Number" required>
+            </div>
+          </div>
+
+          <!-- <div class="eq-row">
+            <div class="eq-field">
+              <label for="company">Company Name <span class="req">*</span></label>
+              <input type="text" id="company" name="company" placeholder="Enter Your Company Name" required>
+            </div>
+            <div class="eq-field">
+              <label for="industry">Industry <span class="req">*</span></label>
+              <select id="industry" name="industry" required>
+                <option value="" disabled selected>Select Industry</option>
+                <option value="railways">Railways</option>
+                <option value="highways">Highways & Roads</option>
+                <option value="metro">Metro / Urban Transit</option>
+                <option value="irrigation">Irrigation</option>
+                <option value="government">Government / PSU</option>
+                <option value="epc">EPC Contractor</option>
+                <option value="consulting">Consulting / Design Firm</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div> -->
+
+          <!-- <div class="eq-field eq-full">
+            <label for="package">Choose Package <span class="req">*</span></label>
+            <select id="package" name="package" required>
+              <option value="" disabled selected>Select Package</option>
+              <option value="early-access">Early Access (Free Trial)</option>
+              <option value="starter">Starter – Bridge Design Intelligence</option>
+              <option value="professional">Professional – 2D / 3D + BIM Generation</option>
+              <option value="enterprise">Enterprise – Full Platform Access</option>
+              <option value="custom">Custom / Enterprise Discussion</option>
+            </select>
+          </div> -->
+
+          <div class="eq-field eq-full">
+            <label for="query">Describe Your Query <span class="req">*</span></label>
+            <textarea id="query" name="query" rows="4" placeholder="Enter Your Query" required></textarea>
+          </div>
+
+          <button type="submit" class="eq-submit" id="eq-submit">
+            <span class="btn-text">Submit</span>
+            <span class="btn-spinner" style="display:none;">Sending…</span>
+          </button>
+        </form>
+
+        <!-- Success state -->
+        <div class="eq-success" id="eq-success" style="display:none;">
+          <img src="../assets/tick-12.gif" alt="Success" class="eq-success-icon">
+          <h3>Thank you!</h3>
+          <p>Your enquiry has been submitted. Our team will get back to you within 24 hours.</p>
+          <a href="../index.html" class="eq-back-btn">Back to Home</a>
+        </div>
+
+      </div>
+    </div>
+
+
+  </main>
+<!-- 
+  <script type="text/javascript" src="https://cdn.emailjs.com/sdk/3.2/email.min.js"></script>
+  <script type="text/javascript">
+    emailjs.init('OJ_jb6zSzCvt8oayY');
+  </script> -->
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "OJ_jb6zSzCvt8oayY",
+      });
+   })();
+</script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+

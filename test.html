@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridge Inspection Video Report - Light Theme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow: hidden;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 1.5s ease-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            text-align: center;
+            pointer-events: none;
+            transform: scale(1.02);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .video-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+        }
+
+        .progress-bar-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.05);
+            z-index: 50;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #2563eb;
+            transition: width 0.1s linear;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .btn-control {
+            background: rgba(15, 23, 42, 0.05);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            color: #0f172a;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s;
+        }
+
+        .btn-control:hover {
+            background: rgba(15, 23, 42, 0.1);
+            transform: scale(1.1);
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            border-radius: 2rem;
+            padding: 3.5rem;
+            max-width: 950px;
+            width: 100%;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0,0,0,0.02);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+
+        .data-table th {
+            color: #64748b;
+            font-size: 0.875rem;
+            padding: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.15;
+            filter: grayscale(100%);
+        }
+
+        .image-overlay img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, transparent 20%, #f8fafc 90%);
+        }
+
+        /* Animations */
+        @keyframes fadeInSlideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .animate-up {
+            animation: fadeInSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body>
+
+<div class="video-container" id="videoContainer">
+    <!-- Slide 1: Title -->
+    <div class="slide active" data-duration="5000">
+        <div class="image-overlay">
+            <img src="https://images.unsplash.com/photo-1545139031-645391d743a6?auto=format&fit=crop&q=80&w=1200" alt="Bridge Background">
+            <div class="overlay-vignette"></div>
+        </div>
+        <div class="animate-up">
+            <h3 class="text-blue-600 font-bold tracking-[0.3em] uppercase mb-4 text-sm">Official Inspection Video</h3>
+            <h1 class="text-6xl font-extrabold mb-6 text-slate-900 tracking-tight">Kharbigahiya-Mithapur Bridge</h1>
+            <p class="text-2xl text-slate-500 font-light">Patna, Bihar | Structural Health Evaluation</p>
+            <div class="mt-12 h-1 w-24 bg-blue-600 mx-auto"></div>
+            <p class="mt-6 text-slate-400 font-mono text-sm tracking-widest uppercase">Report Date: March 25, 2026</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Executive Summary -->
+    <div class="slide" data-duration="6000">
+        <div class="content-card animate-up">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">Executive Summary</h2>
+                <i class="fa-solid fa-file-contract text-blue-600 text-2xl"></i>
+            </div>
+            <p class="text-xl leading-relaxed text-slate-600 text-left mb-10">
+                This audit provides a comprehensive structural health evaluation of the Patna Elevated Corridor project. Our investigation covers geotechnical approaches, substructure integrity, and the long-term performance of superstructure elements under urban load.
+            </p>
+            <div class="grid grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-blue-600 text-3xl mb-3"><i class="fa-solid fa-road"></i></div>
+                    <div class="text-xs font-bold uppercase text-slate-500 tracking-wider">Approaches</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-blue-600 text-3xl mb-3"><i class="fa-solid fa-columns"></i></div>
+                    <div class="text-xs font-bold uppercase text-slate-500 tracking-wider">Substructure</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-blue-600 text-3xl mb-3"><i class="fa-solid fa-bridge"></i></div>
+                    <div class="text-xs font-bold uppercase text-slate-500 tracking-wider">Superstructure</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Overall Index -->
+    <div class="slide" data-duration="6000">
+        <div class="animate-up text-center">
+            <h2 class="text-lg text-slate-400 uppercase tracking-[0.4em] mb-4 font-bold">Consolidated Score</h2>
+            <div class="text-[14rem] font-black leading-none text-blue-600 tracking-tighter">92.99</div>
+            <h3 class="text-4xl font-bold text-slate-800 -mt-4">Bridge Health Index (BHI)</h3>
+            <div class="mt-10 inline-flex items-center gap-3 px-8 py-3 bg-green-50 text-green-700 rounded-full border border-green-200 font-bold shadow-sm">
+                <i class="fa-solid fa-circle-check"></i> SATISFACTORY CONDITION
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Health Index Table -->
+    <div class="slide" data-duration="8000">
+        <div class="content-card animate-up">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-2 h-8 bg-blue-600 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-slate-900">Span-wise Analysis</h2>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Bridge Component</th>
+                        <th>BHI Score</th>
+                        <th>Condition Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="font-bold text-slate-700">Approaches</td>
+                        <td class="text-blue-600 font-mono font-bold">92.99</td>
+                        <td>Satisfactory</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="font-bold text-slate-700">Span 1 (A1 to P1)</td>
+                        <td class="text-blue-600 font-mono font-bold">97.97</td>
+                        <td>Good</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="font-bold text-slate-700">Span 2 (P1 to P2)</td>
+                        <td class="text-blue-600 font-mono font-bold">96.37</td>
+                        <td>Good</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="font-bold text-slate-700">Span 3 & 4</td>
+                        <td class="text-blue-600 font-mono font-bold">97.56</td>
+                        <td>Good</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition bg-green-50/50">
+                        <td class="font-bold text-slate-700">Span 8 - 10</td>
+                        <td class="text-green-600 font-mono font-bold">100.00</td>
+                        <td class="text-green-600 font-bold">Excellent</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Slide 5: Approach Issues -->
+    <div class="slide" data-duration="7000">
+        <div class="content-card animate-up bg-white/95 border-red-200">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-16 h-16 rounded-2xl bg-red-50 flex items-center justify-center text-red-600 text-2xl">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="text-left">
+                    <h2 class="text-3xl font-bold text-slate-900">Alignment Distresses</h2>
+                    <p class="text-red-500 font-bold uppercase text-xs tracking-widest mt-1">Critical Technical Findings</p>
+                </div>
+            </div>
+            <ul class="text-left space-y-5 text-lg">
+                <li class="flex items-start gap-4 p-4 rounded-xl hover:bg-red-50/50 transition">
+                    <i class="fa-solid fa-circle-exclamation text-red-500 mt-1"></i>
+                    <div>
+                        <strong class="text-slate-800">Settlement & Bumps:</strong> 
+                        <p class="text-slate-500 text-base mt-1">Significant heave observed in alignment (Condition State III).</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-4 p-4 rounded-xl hover:bg-red-50/50 transition">
+                    <i class="fa-solid fa-road-barrier text-red-500 mt-1"></i>
+                    <div>
+                        <strong class="text-slate-800">Pavement Unevenness:</strong> 
+                        <p class="text-slate-500 text-base mt-1">Depressions in road surface affecting high-speed ride quality.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 6: Substructure Findings -->
+    <div class="slide" data-duration="7000">
+        <div class="content-card animate-up">
+            <div class="flex justify-between items-start mb-8">
+                <div class="text-left">
+                    <h2 class="text-3xl font-bold text-slate-900">Abutment A1</h2>
+                    <p class="text-slate-400 font-mono text-sm uppercase mt-1">Substructure Analysis</p>
+                </div>
+                <div class="px-4 py-1 bg-slate-100 rounded text-slate-600 font-mono text-xs">CS I/II</div>
+            </div>
+            <div class="grid grid-cols-2 gap-10 text-left">
+                <div class="space-y-4">
+                    <h4 class="font-bold text-blue-600 uppercase text-xs tracking-widest mb-2">Visual Observations</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-slate-700"><i class="fa-solid fa-seedling text-green-500"></i> Vegetation Growth</li>
+                        <li class="flex items-center gap-3 text-slate-700"><i class="fa-solid fa-tint text-blue-400"></i> Water Leaching Stains</li>
+                        <li class="flex items-center gap-3 text-slate-700"><i class="fa-solid fa-bars text-orange-500"></i> Exposed Reinforcement</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="text-orange-500 text-xl mb-2"><i class="fa-solid fa-circle-info"></i></div>
+                    <p class="text-sm leading-relaxed text-slate-600"><strong>Note:</strong> Weep holes are not visible or functional. Drainage maintenance is priority #1 to prevent hydrostatic pressure.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Pier Analysis -->
+    <div class="slide" data-duration="7000">
+        <div class="content-card animate-up">
+            <h2 class="text-3xl font-bold mb-8 text-slate-900 text-left border-b border-slate-100 pb-4">Pier Assessment</h2>
+            <div class="space-y-8 text-left">
+                <div class="flex items-start gap-5">
+                    <div class="w-14 h-14 shrink-0 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 font-black text-xl shadow-sm">P1</div>
+                    <div>
+                        <h4 class="font-bold text-slate-800">Concrete Degradation</h4>
+                        <p class="text-slate-500">Surface wear-and-tear and localized erosion identified at the base.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-5">
+                    <div class="w-14 h-14 shrink-0 rounded-full bg-red-50 flex items-center justify-center text-red-600 font-black text-xl shadow-sm">P2</div>
+                    <div>
+                        <h4 class="font-bold text-slate-800">Protection Failure</h4>
+                        <p class="text-slate-500">Missing elements and severe crushing. Rated at <span class="text-red-600 font-bold">Condition State III</span>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Bearings & Joints -->
+    <div class="slide" data-duration="7000">
+        <div class="content-card animate-up">
+            <h2 class="text-3xl font-bold mb-10 text-slate-900">Ancillary Systems</h2>
+            <div class="grid grid-cols-2 gap-10">
+                <div class="text-left p-6 rounded-2xl bg-slate-50">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-arrows-left-right text-blue-600"></i> Expansion Joints
+                    </h3>
+                    <p class="text-slate-500 text-base leading-relaxed">Severe clogging prevents thermal expansion in Spans 1, 2, 4, 5, 7. Mechanical seals require replacement.</p>
+                </div>
+                <div class="text-left p-6 rounded-2xl bg-slate-50">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-dharmachakra text-blue-600"></i> Bearing Units
+                    </h3>
+                    <p class="text-slate-500 text-base leading-relaxed">Undesired restraints at A1. Rusting observed on P6 Bearings. Silt clearing mandatory.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Recommendations -->
+    <div class="slide" data-duration="8000">
+        <div class="content-card animate-up bg-blue-600 text-white">
+            <h2 class="text-3xl font-bold mb-8 text-left border-b border-white/20 pb-4">Key Recommendations</h2>
+            <ul class="text-left space-y-5">
+                <li class="flex items-center gap-4 bg-white/10 p-4 rounded-xl border border-white/10">
+                    <i class="fa-solid fa-wrench text-blue-200"></i> <span>Repair settlement and heave in approach alignment.</span>
+                </li>
+                <li class="flex items-center gap-4 bg-white/10 p-4 rounded-xl border border-white/10">
+                    <i class="fa-solid fa-droplet-slash text-blue-200"></i> <span>Restore drainage weep holes and clear vegetation.</span>
+                </li>
+                <li class="flex items-center gap-4 bg-white/10 p-4 rounded-xl border border-white/10">
+                    <i class="fa-solid fa-shield text-blue-200"></i> <span>Reconstruct missing pier protection works.</span>
+                </li>
+                <li class="flex items-center gap-4 bg-white/10 p-4 rounded-xl border border-white/10">
+                    <i class="fa-solid fa-hammer text-blue-200"></i> <span>Treat exposed reinforcement on girders and piers.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 10: End -->
+    <div class="slide" data-duration="5000">
+        <div class="animate-up">
+            <div class="w-20 h-20 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-4xl mb-8 mx-auto shadow-xl">
+                <i class="fa-solid fa-check-double"></i>
+            </div>
+            <h2 class="text-4xl font-black text-slate-900 mb-4">Assessment Complete</h2>
+            <p class="text-xl text-slate-400 mb-10 font-light">Kharbigahiya-Mithapur-Patna Asset Audit</p>
+            <div class="flex gap-4 justify-center">
+                <button onclick="restartVideo()" class="px-8 py-4 bg-slate-900 text-white rounded-full font-bold shadow-lg hover:bg-slate-800 transition transform hover:scale-105">
+                    <i class="fa-solid fa-rotate-right mr-2"></i> Replay Video
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button class="btn-control" id="prevBtn" title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+        <button class="btn-control" id="playBtn" title="Play/Pause"><i class="fa-solid fa-pause" id="playIcon"></i></button>
+        <button class="btn-control" id="nextBtn" title="Next"><i class="fa-solid fa-forward-step"></i></button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('progressBar');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    let currentSlideIndex = 0;
+    let isPaused = false;
+    let currentSlideDuration = 0;
+    let elapsedSlideTime = 0;
+    let slideTimer;
+
+    function initSlide() {
+        slides.forEach(s => s.classList.remove('active'));
+        const currentSlide = slides[currentSlideIndex];
+        currentSlide.classList.add('active');
+        
+        currentSlideDuration = parseInt(currentSlide.getAttribute('data-duration'));
+        elapsedSlideTime = 0;
+        
+        startTimer();
+    }
+
+    function startTimer() {
+        if (slideTimer) clearInterval(slideTimer);
+        
+        slideTimer = setInterval(() => {
+            if (!isPaused) {
+                elapsedSlideTime += 100;
+                const progress = (elapsedSlideTime / currentSlideDuration) * 100;
+                progressBar.style.width = progress + '%';
+                
+                if (elapsedSlideTime >= currentSlideDuration) {
+                    nextSlide();
+                }
+            }
+        }, 100);
+    }
+
+    function nextSlide() {
+        if (currentSlideIndex < slides.length - 1) {
+            currentSlideIndex++;
+            initSlide();
+        } else {
+            clearInterval(slideTimer);
+            progressBar.style.width = '100%';
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlideIndex > 0) {
+            currentSlideIndex--;
+            initSlide();
+        }
+    }
+
+    function togglePlay() {
+        isPaused = !isPaused;
+        if (isPaused) {
+            playIcon.classList.replace('fa-pause', 'fa-play');
+        } else {
+            playIcon.classList.replace('fa-play', 'fa-pause');
+        }
+    }
+
+    function restartVideo() {
+        currentSlideIndex = 0;
+        initSlide();
+    }
+
+    playBtn.addEventListener('click', togglePlay);
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') {
+            e.preventDefault();
+            togglePlay();
+        }
+        if (e.code === 'ArrowRight') nextSlide();
+        if (e.code === 'ArrowLeft') prevSlide();
+    });
+
+    window.onload = initSlide;
+</script>
+
+</body>
+</html>
