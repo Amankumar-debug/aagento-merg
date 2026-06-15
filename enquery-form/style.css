@@ -1,11 +1,13 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   background: #f5f7ff;
   color: #1a1a2e;
   min-height: 100vh;
@@ -24,21 +26,28 @@ body {
   display: flex;
   flex-direction: row-reverse;
   align-items: stretch;
-  max-width: 1200px;
   width: 100%;
-  margin: 0 auto;
-  padding: 60px 24px 48px;
-  gap: 48px;
+  margin: 0px auto 0px;
+  text-align: left;
+  background-color: #f7f7f7;
+  border-radius: 10px;
+  padding: 40px 50px;
+  flex-wrap: wrap;
 }
 
 /* ── LEFT PANEL ── */
 .eq-left {
   flex: 1;
   display: flex;
+  justify-content: center;
   /* align-items: center; */
 }
 
-
+.eq-left-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .eq-label {
   display: inline-block;
@@ -90,8 +99,12 @@ body {
   width: 250px;
   color: #1a1a2e;
   text-decoration: none;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
 }
+
 .eq-chip:hover {
   border-color: #325ff4;
   box-shadow: 0 4px 16px rgba(50, 95, 244, 0.12);
@@ -108,41 +121,45 @@ body {
   width: 100%;
   height: auto;
 }
+
 .eq-illustration .eq-img {
   width: 100%;
   height: 100%;
+  max-width: 400px;
+  display: block;
+  margin: 0 auto;
 }
 
 /* ── RIGHT PANEL ── */
 .eq-right {
   flex: 1.1;
   display: flex;
-  align-items: flex-start;
+  justify-content: center;
+  align-items: center;
   padding-top: 4px;
 }
 
 /* Card */
 .eq-card {
   width: 100%;
-  min-height: 450px;
+  max-width: 700px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  background: #ffffff;
-  border: 1.5px solid rgba(50, 95, 244, 0.14);
-  border-radius: 20px;
-  padding: 40px 36px 36px;
-  box-shadow: 0 8px 40px rgba(50, 95, 244, 0.07), 0 2px 8px rgba(0,0,0,0.04);
+  justify-content: start;
+  padding: 0;
 }
 
 .eq-card-header {
   text-align: center;
   margin-bottom: 32px;
+  width: 100%;
 }
 
 .eq-card-header h2 {
-  font-size: 22px;
+  font-size: 42px;
   font-weight: 700;
+  margin: 0 0 20px;
+  letter-spacing: -0.5px;
   color: #1a1a2e;
   margin-bottom: 6px;
 }
@@ -176,9 +193,8 @@ body {
 }
 
 .eq-field label {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: #374151;
 }
 
 .eq-field .req {
@@ -193,10 +209,12 @@ body {
   border: 1.5px solid #e2e8f0;
   border-radius: 8px;
   font-size: 14px;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   color: #1a1a2e;
   background: #ffffff;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
   outline: none;
   appearance: none;
   -webkit-appearance: none;
@@ -234,30 +252,33 @@ body {
   min-height: 100px;
 }
 
-
 input::placeholder {
-  opacity: 0.5; /* only placeholder text */
+  opacity: 0.5;
+  /* only placeholder text */
 }
+
 /* Submit button */
 .eq-submit {
-  box-sizing: content-box;
-  background: #325ff4;
-  color: #ffffff;
-  font-size: 13px;
-  height: 1.6rem;
+  background: linear-gradient(135deg, #306BCA 0%, #2F70B9 30%, #2D7C8F 70%, #28a84a 90%);
+  color: #FFFFFF;
+  font-size: 15px;
   display: flex;
   justify-content: center;
   align-items: center;
   font-weight: 600;
-  font-family: 'Arial', sans-serif;
-  padding: 7px 18px;
+  padding: 10px 18px;
   border-radius: 8px;
   border: none;
-  cursor: poMontserrat;
-  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
   white-space: nowrap;
-  width: max-content;
   margin: 10px auto 0;
+  width: 100%;
+  max-width: 150px;
+  line-height: normal;
 }
 
 .eq-submit:hover {
@@ -284,9 +305,11 @@ input::placeholder {
   left: 50%;
   transform: translate(-50%, -50%);
   background: #ffffff;
-  padding: 50px 30px;
+  padding: 20px 30px;
   border-radius: 20px;
-  box-shadow: 0 8px 40px rgba(50, 95, 244, 0.15), 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow:
+    0 8px 40px rgba(50, 95, 244, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
   z-index: 1000;
   width: 90%;
@@ -305,9 +328,6 @@ input::placeholder {
 }
 
 .eq-success-icon {
-  width: 64px;
-  height: 64px;
-  /* background: #325ff4; */
   color: #ffffff;
   font-size: 28px;
   font-weight: 700;
@@ -315,13 +335,21 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 20px;
+  margin: 0;
   animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 100%;
 }
 
 @keyframes popIn {
-  from { transform: scale(0); opacity: 0; }
-  to   { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .eq-success h3 {
@@ -339,7 +367,7 @@ input::placeholder {
 
 .eq-back-btn {
   box-sizing: content-box;
-  background: #325ff4;
+  background: linear-gradient(135deg, #306BCA 0%, #2F70B9 30%, #2D7C8F 70%, #28a84a 90%);
   color: #ffffff;
   text-decoration: none;
   font-size: 13px;
@@ -348,15 +376,20 @@ input::placeholder {
   justify-content: center;
   align-items: center;
   font-weight: 600;
-  font-family: 'Arial', sans-serif;
+  font-family: "Arial", sans-serif;
   padding: 7px 18px;
   border-radius: 8px;
-  transition: background 0.2s, transform 0.15s;
+  transition:
+    background 0.2s,
+    transform 0.15s;
   white-space: nowrap;
   width: max-content;
   margin: 0 auto;
 }
-.eq-back-btn:hover { background: #1e4be0; }
+
+.eq-back-btn:hover {
+  background: #1e4be0;
+}
 
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
@@ -420,4 +453,90 @@ input::placeholder {
     border-radius: 14px;
     padding: 24px 16px;
   }
+}
+
+/* ── Form Error & Validation styles ── */
+.eq-field input.error,
+.eq-field select.error,
+.eq-field textarea.error {
+  background: #fff8f8 !important;
+}
+
+.error-msg {
+  display: none;
+  color: #ef4444;
+  font-size: 0.82rem;
+  margin-top: 4px;
+  font-weight: 500;
+  text-align: left;
+  animation: fieldErrorFadeIn 0.2s ease forwards;
+}
+
+@keyframes fieldErrorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Captcha styles ── */
+.captcha-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.captcha-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#captchaCanvas {
+  background: #f0f3ff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: block;
+  cursor: default;
+}
+
+.btn-refresh-captcha {
+  background: none;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  border-radius: 8px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-refresh-captcha svg {
+  transition: transform 0.2s ease;
+}
+
+.btn-refresh-captcha:hover {
+  background: #f8fbff;
+  color: #325ff4;
+  border-color: rgba(50, 95, 244, 0.3);
+}
+
+.btn-refresh-captcha:hover svg {
+  transform: rotate(60deg);
+}
+
+.captcha-container input {
+  flex: 1;
+  min-width: 140px;
+  height: 46px;
+  box-sizing: border-box;
 }

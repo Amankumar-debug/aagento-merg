@@ -19,9 +19,9 @@ function initWtaAnimation() {
   gsap.set("#wta-from, #wta-to, #wta-knob, #wta-toggle", { clearProps: "all" });
 
   // Measure FRESH every time this function runs
-  const startLeft  = wcOutputEl.offsetLeft;
+  const startLeft = wcOutputEl.offsetLeft;
   const targetLeft = startLeft * 0.70;
-  const growBy     = startLeft - targetLeft;
+  const growBy = startLeft - targetLeft;
 
   // void wcOutputEl.offsetWidth; // force reflow
 
@@ -50,41 +50,41 @@ function initWtaAnimation() {
   })
     .to("#wc-output", {
       left: targetLeft,
-    width: wcOutputEl.offsetWidth + growBy,
-    height: wtaImgTallEl.offsetHeight * 1.8,
-    x:"-7vw",
+      width: wcOutputEl.offsetWidth + growBy,
+      height: wtaImgTallEl.offsetHeight * 1.8,
+      x: "-7vw",
       duration: 3
     }, 3)
 
     .to(".wta-img-tall", {
-    height: wtaImgTallEl.offsetHeight * 1.8,
+      height: wtaImgTallEl.offsetHeight * 1.8,
       duration: 3,
     }, 3)
 
-    .from("#wc-output, #wc-prompt",{
-      y:"13.8vw",
-      duration:3, 
-    },0)
+    .from("#wc-output, #wc-prompt", {
+      y: "13.8vw",
+      duration: 3,
+    }, 0)
 
-    .from("#wc-model, #wc-compositor",{
-      y:"4.2vw",
-      duration:3, 
-    },0)
+    .from("#wc-model, #wc-compositor", {
+      y: "4.2vw",
+      duration: 3,
+    }, 0)
 
-    .from("#wc-color, #wc-survey",{
-      y:"3vw",
-      duration:3,
-    },.5)
+    .from("#wc-color, #wc-survey", {
+      y: "3vw",
+      duration: 3,
+    }, .5)
 
     .from(".run-button-wrapper", {
       opacity: 0,
       duration: 3,
     }, 3)
 
-    .to(".run-button-wrapper",{
-      x:"7vw",
-      duration:1
-    },0)
+    .to(".run-button-wrapper", {
+      x: "7vw",
+      duration: 1
+    }, 0)
 
     .to("#wc-compositor, #wc-color, #wc-model, #wc-survey", {
       opacity: 0,
@@ -110,10 +110,10 @@ function initWtaAnimation() {
       backgroundColor: "#325ff4",
       duration: .5,
     }, 3)
-    
-    .to("#wc-prompt",{
-      x:"7vw",
-      duration:3,
+
+    .to("#wc-prompt", {
+      x: "7vw",
+      duration: 3,
     }, 3);
 
   ScrollTrigger.refresh();
@@ -121,11 +121,135 @@ function initWtaAnimation() {
 }
 
 
-window.addEventListener("load", () => {
+let aiLoaderTimer = null;
 
-  ScrollTrigger.refresh();
-  initWtaAnimation();
+function formatLoaderTime(date) {
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+}
+
+function updateAiLoaderTime() {
+  const timeEl = document.getElementById('ai-loader-time');
+  if (!timeEl) return;
+  timeEl.textContent = `Current time: ${formatLoaderTime(new Date())}`;
+}
+
+function startAiLoaderClock() {
+  updateAiLoaderTime();
+  aiLoaderTimer = setInterval(updateAiLoaderTime, 1000);
+}
+
+function stopAiLoaderClock() {
+  if (aiLoaderTimer !== null) {
+    clearInterval(aiLoaderTimer);
+    aiLoaderTimer = null;
+  }
+}
+
+let aiLoaderStart = null;
+
+function updateAiLoaderProgress(progress) {
+  const fill = document.getElementById('ai-loader-bar-fill');
+  const percent = document.getElementById('ai-loader-percent');
+  if (fill) fill.style.width = `${progress}%`;
+  if (percent) percent.textContent = `${Math.floor(progress)}%`;
+}
+
+function hideAiLoader() {
+  const loader = document.getElementById('ai-loader');
+  if (!loader) return;
+  if (loader._vantaEffect && typeof loader._vantaEffect.destroy === 'function') {
+    loader._vantaEffect.destroy();
+    loader._vantaEffect = null;
+  }
+  updateAiLoaderProgress(100);
+  loader.classList.add('ai-loader-hidden');
+  document.body.classList.remove('ai-loading');
+  stopAiLoaderClock();
+  setTimeout(() => {
+    if (loader.parentNode) loader.parentNode.removeChild(loader);
+  }, 500);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  aiLoaderStart = Date.now();
+  startAiLoaderClock();
+  startAiLoaderProgress(2000);
+  setTimeout(hideAiLoader, 2000);
 });
+
+window.addEventListener("load", () => {
+  try {
+    ScrollTrigger.refresh();
+    initWtaAnimation();
+  } catch (error) {
+    console.warn('AI loader safe hide after script error:', error);
+  }
+
+  const minDuration = 2000;
+  const elapsed = Date.now() - (aiLoaderStart || 0);
+  if (elapsed >= minDuration) {
+    hideAiLoader();
+  } else {
+    setTimeout(hideAiLoader, minDuration - elapsed);
+  }
+});
+
+const terminal = document.getElementById("ai-loader-terminal");
+
+const aiLogs = [
+  "Loading bridge design intelligence...",
+  "Connecting CAD automation engine...",
+  "Analyzing structural design patterns...",
+  "Loading parametric bridge templates...",
+  // "Optimizing span configurations...",
+  // "Validating engineering constraints...",
+  // "Activating AI Design Copilot...",
+  // "Generating intelligent workspace...",
+  // "Loading digital bridge twin...",
+  // "Preparing infrastructure design suite...",
+  "Welcome to Aagento."
+];
+
+let logIndex = 0;
+
+function addTerminalLine(text) {
+  const line = document.createElement("div");
+
+  line.className = "terminal-line";
+
+  line.innerHTML = `
+    <span class="prompt">▸</span>
+    <span class="message">${text}</span>
+  `;
+
+  terminal.appendChild(line);
+
+  terminal.scrollTop = terminal.scrollHeight;
+}
+
+const logInterval = setInterval(() => {
+  if (logIndex >= aiLogs.length) {
+    clearInterval(logInterval);
+    return;
+  }
+
+  addTerminalLine(aiLogs[logIndex]);
+  logIndex++;
+
+}, 700);
+
+function startAiLoaderProgress(durationMs) {
+  const start = Date.now();
+  const step = () => {
+    const elapsed = Date.now() - start;
+    const progress = Math.min(100, (elapsed / durationMs) * 100);
+    updateAiLoaderProgress(progress);
+    if (progress < 100) {
+      requestAnimationFrame(step);
+    }
+  };
+  step();
+}
 
 // Re-run animation on resize with debounce
 let resizeTimer;
@@ -235,10 +359,8 @@ document.addEventListener('DOMContentLoaded', () => {
    Each entry: [fromCardId, 'right'|'left', toCardId, 'right'|'left']
    ────────────────────────────────────────────────────────────────────────── */
 const NODE_CONNECTIONS = [
-  ['card-stable', 'right', 'card-text', 'left'],
-  ['card-stable', 'right', 'card-flux', 'left'],
-  ['card-text', 'right', 'card-video', 'left'],
-  ['card-flux', 'right', 'card-video', 'left'],
+  ['card-text-1', 'right', 'card-flux-1', 'left'],
+  ['card-text-1', 'right', 'card-flux', 'left'],
 ];
 
 function getEdgePoint(cardId, side, svgElem, offsetFraction = 0.5) {
@@ -267,17 +389,32 @@ function getEdgePoint(cardId, side, svgElem, offsetFraction = 0.5) {
 
 function drawLine(p1, p2, svg, NS, fromSide = 'right', toSide = 'left', options = {}) {
   if (!p1 || !p2) return;
-  const curveStrength = options.curveStrength ?? 0.45;
-  const minCurveWidth = options.minCurveWidth ?? 60;
-  const dx = Math.max(Math.abs(p2.x - p1.x) * curveStrength, minCurveWidth);
+  const curveStrength = options.curveStrength ?? 0.38; // Optimized default strength for smoother S-curves
+  const minCurveWidth = options.minCurveWidth ?? 25;   // Prevents overshooting/pinching on short-range connections
+  
+  let d = '';
+  
+  // If flowing vertically (top/bottom)
+  if (fromSide === 'bottom' || fromSide === 'top' || toSide === 'bottom' || toSide === 'top') {
+    const dy = Math.max(Math.abs(p2.y - p1.y) * curveStrength, minCurveWidth);
+    let cp1y = p1.y + dy;
+    let cp2y = p2.y - dy;
+    
+    if (fromSide === 'top') cp1y = p1.y - dy;
+    if (toSide === 'bottom') cp2y = p2.y + dy;
+    
+    d = `M ${p1.x} ${p1.y} C ${p1.x} ${cp1y}, ${p2.x} ${cp2y}, ${p2.x} ${p2.y}`;
+  } else {
+    // Standard horizontal flow
+    const dx = Math.max(Math.abs(p2.x - p1.x) * curveStrength, minCurveWidth);
+    let cp1x = p1.x + dx;
+    let cp2x = p2.x - dx;
 
-  let cp1x = p1.x + dx;
-  let cp2x = p2.x - dx;
+    if (fromSide === 'left') cp1x = p1.x - dx;
+    if (toSide === 'right') cp2x = p2.x + dx;
 
-  if (fromSide === 'left') cp1x = p1.x - dx;
-  if (toSide === 'right') cp2x = p2.x + dx;
-
-  const d = `M ${p1.x} ${p1.y} C ${cp1x} ${p1.y}, ${cp2x} ${p2.y}, ${p2.x} ${p2.y}`;
+    d = `M ${p1.x} ${p1.y} C ${cp1x} ${p1.y}, ${cp2x} ${p2.y}, ${p2.x} ${p2.y}`;
+  }
 
   const path = document.createElementNS(NS, 'path');
   path.setAttribute('d', d);
@@ -291,16 +428,27 @@ function drawLine(p1, p2, svg, NS, fromSide = 'right', toSide = 'left', options 
   path.classList.add('node-thread');
   svg.appendChild(path);
 
-  [p1, p2].forEach(p => {
+  if (!options.skipStartDot) {
     const dot = document.createElementNS(NS, 'circle');
-    dot.setAttribute('cx', p.x);
-    dot.setAttribute('cy', p.y);
-    dot.setAttribute('r', '4');
+    dot.setAttribute('cx', p1.x);
+    dot.setAttribute('cy', p1.y);
+    dot.setAttribute('r', '3');
     dot.setAttribute('fill', '#ffffff');
     dot.setAttribute('stroke', '#999999');
     dot.setAttribute('stroke-width', '1.5');
     svg.appendChild(dot);
-  });
+  }
+
+  if (!options.skipEndDot) {
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', p2.x);
+    dot.setAttribute('cy', p2.y);
+    dot.setAttribute('r', '3');
+    dot.setAttribute('fill', '#ffffff');
+    dot.setAttribute('stroke', '#999999');
+    dot.setAttribute('stroke-width', '1.5');
+    svg.appendChild(dot);
+  }
 }
 
 function drawNodeConnections() {
@@ -310,36 +458,109 @@ function drawNodeConnections() {
   const svg1 = document.getElementById('node-svg');
   if (svg1) {
     svg1.innerHTML = '';
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
-    // Custom merge: Survey Data & Prompt -> Processing -> 3D Generation
-    const pRodin = getEdgePoint('card-rodin', 'right', svg1);
-    const pColor = getEdgePoint('card-color', 'right', svg1);
-    const pProcessingLeft = getEdgePoint('card-processing', 'left', svg1);
-    const pProcessingRight = getEdgePoint('card-processing', 'right', svg1);
-    const pStableLeft = getEdgePoint('card-stable', 'left', svg1);
+    if (isMobile) {
+      // Mobile Layout: Staggered Grid (Vertical Flow)
+      // Custom merge: Survey Data & Prompt -> Duplicated Text Box
+      const pRodin = getEdgePoint('card-rodin', 'bottom', svg1);
+      const pColor = getEdgePoint('card-color', 'bottom', svg1);
+      const pText1Top = getEdgePoint('card-text-1', 'top', svg1);
 
-    if (pRodin && pColor && pProcessingLeft && pProcessingRight && pStableLeft) {
-      // Draw from left cards to the processing box
-      drawLine(pRodin, pProcessingLeft, svg1, NS, 'right', 'left');
-      drawLine(pColor, pProcessingLeft, svg1, NS, 'right', 'left');
+      if (pRodin && pColor && pText1Top) {
+        drawLine(pRodin, pText1Top, svg1, NS, 'bottom', 'top', { curveStrength: 0.2 });
+        drawLine(pColor, pText1Top, svg1, NS, 'bottom', 'top', { curveStrength: 0.2 });
+      }
 
-      // Draw from the processing box to the 3D Generation card
-      drawLine(pProcessingRight, pStableLeft, svg1, NS, 'right', 'left');
+      // From Text Box -> 2D & 3D Gen
+      const pText1Bottom = getEdgePoint('card-text-1', 'bottom', svg1);
+      const p3d = getEdgePoint('card-flux-1', 'top', svg1);
+      const p2d = getEdgePoint('card-flux', 'top', svg1);
+      
+      if (pText1Bottom && p3d && p2d) {
+        drawLine(pText1Bottom, p3d, svg1, NS, 'bottom', 'top', { curveStrength: 0.2 });
+        drawLine(pText1Bottom, p2d, svg1, NS, 'bottom', 'top', { curveStrength: 0.2 });
+      }
+
+      // From 2D & 3D Gen -> Export Icons container
+      const p3dBottom = getEdgePoint('card-flux-1', 'bottom', svg1);
+      const p2dBottom = getEdgePoint('card-flux', 'bottom', svg1);
+      
+      const pDxf = getEdgePoint('export-icon-dxf', 'top', svg1);
+      const pIfc = getEdgePoint('export-icon-ifc', 'top', svg1);
+      const pPdf = getEdgePoint('export-icon-pdf', 'top', svg1);
+
+      if (p3dBottom && p2dBottom && pDxf && pIfc && pPdf) {
+        // Create a junction point above the middle icon (Ifc)
+        const junctionX = pIfc.x;
+        const minY = Math.max(p3dBottom.y, p2dBottom.y);
+        const junctionY = minY + (pIfc.y - minY) * 0.4;
+        const pJunction = { x: junctionX, y: junctionY };
+
+        pDxf.y += 5;
+        pIfc.y += 5;
+        pPdf.y += 5;
+
+        // Draw lines from cards to junction
+        drawLine(p3dBottom, pJunction, svg1, NS, 'bottom', 'top', { curveStrength: 0.2 });
+        drawLine(p2dBottom, pJunction, svg1, NS, 'bottom', 'top', { skipEndDot: true, curveStrength: 0.2 });
+
+        // Draw lines from junction to icons
+        drawLine(pJunction, pDxf, svg1, NS, 'bottom', 'top', { skipStartDot: true, curveStrength: 0.2 });
+        drawLine(pJunction, pIfc, svg1, NS, 'bottom', 'top', { skipStartDot: true, curveStrength: 0.2 });
+        drawLine(pJunction, pPdf, svg1, NS, 'bottom', 'top', { skipStartDot: true, curveStrength: 0.2 });
+      }
+
+    } else {
+      // Desktop Layout: Horizontal Flow
+      // Custom merge: Survey Data & Prompt -> Duplicated Text Box (card-text-1)
+      const pRodin = getEdgePoint('card-rodin', 'right', svg1);
+      const pColor = getEdgePoint('card-color', 'right', svg1);
+      const pText1Left = getEdgePoint('card-text-1', 'left', svg1);
+
+      if (pRodin && pColor && pText1Left) {
+        drawLine(pRodin, pText1Left, svg1, NS, 'right', 'left');
+        drawLine(pColor, pText1Left, svg1, NS, 'right', 'left');
+      }
+
+      // Standard connections for the rest
+      NODE_CONNECTIONS.forEach(([fromId, fromSide, toId, toSide]) => {
+        const p1 = getEdgePoint(fromId, fromSide, svg1);
+        const p2 = getEdgePoint(toId, toSide, svg1);
+        drawLine(p1, p2, svg1, NS, fromSide, toSide);
+      });
+
+      // Direct connections: 2D & 3D Gen -> Export Icons (DXF, IFC, PDF)
+      const p3d = getEdgePoint('card-flux-1', 'right', svg1);
+      const p2d = getEdgePoint('card-flux', 'right', svg1);
+      const pDxf = getEdgePoint('export-icon-dxf', 'left', svg1);
+      const pIfc = getEdgePoint('export-icon-ifc', 'left', svg1);
+      const pPdf = getEdgePoint('export-icon-pdf', 'left', svg1);
+
+      if (p3d && p2d && pDxf && pIfc && pPdf) {
+        const junctionX = p3d.x + (pDxf.x - p3d.x) * 0.42;
+        const junctionY = (p3d.y + p2d.y) / 2;
+        const pJunction = { x: junctionX, y: junctionY };
+
+        pDxf.x += 14;
+        pIfc.x += 14;
+        pPdf.x += 14;
+
+        drawLine(p3d, pJunction, svg1, NS, 'right', 'left', { curveStrength: 0.38, minCurveWidth: 25 });
+        drawLine(p2d, pJunction, svg1, NS, 'right', 'left', { skipEndDot: true, curveStrength: 0.38, minCurveWidth: 25 });
+
+        drawLine(pJunction, pDxf, svg1, NS, 'right', 'left', { skipStartDot: true, curveStrength: 0.38, minCurveWidth: 25 });
+        drawLine(pJunction, pIfc, svg1, NS, 'right', 'left', { skipStartDot: true, curveStrength: 0.38, minCurveWidth: 25 });
+        drawLine(pJunction, pPdf, svg1, NS, 'right', 'left', { skipStartDot: true, curveStrength: 0.38, minCurveWidth: 25 });
+      }
     }
-
-    // Standard connections for the rest
-    NODE_CONNECTIONS.forEach(([fromId, fromSide, toId, toSide]) => {
-      const p1 = getEdgePoint(fromId, fromSide, svg1);
-      const p2 = getEdgePoint(toId, toSide, svg1);
-      drawLine(p1, p2, svg1, NS, fromSide, toSide);
-    });
   }
 
   // Second scene (Why Aagento)
   const svg2 = document.getElementById('node-svg-2');
   if (svg2) {
     svg2.innerHTML = '';
-    const isMobile = window.innerWidth <= 768;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
     const whyConnections = isMobile
       ? [
         ['why-card-stable', 'left', 'why-card-text', 'left'],
@@ -974,6 +1195,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const track = document.getElementById('track');
   const dotsEl = document.getElementById('dots');
 
+  if (!typeBar || !track || !dotsEl) return;
+
   /* ── build type tabs ── */
   BRIDGES.forEach((b, i) => {
     const btn = document.createElement('button');
@@ -1047,8 +1270,10 @@ document.addEventListener("DOMContentLoaded", () => {
     dots.forEach((d, i) => d.classList.toggle('active', i === activeCar));
 
     const cur = BRIDGES[activeBridge].images[activeCar];
-    document.getElementById('infoTitle').textContent = cur.title;
-    document.getElementById('infoDesc').textContent = cur.desc;
+    const infoTitleEl = document.getElementById('infoTitle');
+    const infoDescEl = document.getElementById('infoDesc');
+    if (infoTitleEl) infoTitleEl.textContent = cur.title;
+    if (infoDescEl) infoDescEl.textContent = cur.desc;
   }
 
   function goTo(idx) {
@@ -1068,11 +1293,22 @@ document.addEventListener("DOMContentLoaded", () => {
       track.classList.remove('switching');
       render();
     }, 50);
-    document.querySelectorAll('.type-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.querySelectorAll('.type-btn').forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+      if (i === idx) {
+        const typeBar = document.getElementById('typeBar');
+        if (typeBar) {
+          const scrollPos = b.offsetLeft - (typeBar.offsetWidth / 2) + (b.offsetWidth / 2);
+          typeBar.scrollTo({ left: scrollPos, behavior: 'smooth' });
+        }
+      }
+    });
   }
 
-  document.getElementById('prev').addEventListener('click', () => { pauseAutoAdvance(); goTo(activeCar - 1); });
-  document.getElementById('next').addEventListener('click', () => { pauseAutoAdvance(); goTo(activeCar + 1); });
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  if (prevBtn) prevBtn.addEventListener('click', () => { pauseAutoAdvance(); goTo(activeCar - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { pauseAutoAdvance(); goTo(activeCar + 1); });
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') goTo(activeCar - 1);
     if (e.key === 'ArrowRight') goTo(activeCar + 1);
@@ -1098,6 +1334,219 @@ document.addEventListener("DOMContentLoaded", () => {
       goTo(activeCar + 1);
     }
   }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("waitlistModal");
+    const openBtn = document.getElementById("earlyAccessBtn");
+    const closeBtn = document.getElementById("closeModal");
+    const form = document.getElementById("waitlistForm");
+
+    if (!modal || !openBtn) return;
+
+    function openModal() {
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    openBtn.addEventListener("click", openModal);
+
+    closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", e => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    // Helper to POST waitlist data
+    async function postWaitlist(data) {
+      const response = await fetch('https://bridge-gad-dev.aagento.ai/api/v1/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error('Network response was not ok');
+      return response.json();
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = 'Submitting...';
+      // Simple validation: ensure all inputs have values
+      const inputs = Array.from(form.querySelectorAll('#wl-name, #wl-email'));
+      let valid = true;
+      inputs.forEach(inp => {
+        if (!inp.value.trim()) {
+          valid = false;
+          inp.classList.add('error');
+          const err = document.getElementById(`${inp.id}-error`);
+          if (err) { err.textContent = 'This field is required.'; err.style.display = 'block'; }
+        }
+      });
+      if (!valid) {
+        btn.textContent = 'Request Access';
+        return;
+      }
+      const data = {
+        name: form.querySelector('#wl-name').value.trim(),
+        email: form.querySelector('#wl-email').value.trim(),
+        phone: '',
+        organisation: '',
+        description: '',
+        type: 'WAITLIST',
+        heardFrom: ''
+      };
+      try {
+        await postWaitlist(data);
+        // Show success modal (reuse existing success overlay if desired)
+        const successOverlay = document.createElement('div');
+        successOverlay.className = 'modal-overlay active';
+        successOverlay.innerHTML = `<div class="modal-box"><h2>Success</h2><p>You have been added to the waitlist.</p></div>`;
+        document.body.appendChild(successOverlay);
+        setTimeout(() => { document.body.removeChild(successOverlay); }, 3000);
+      } catch (err) {
+        console.error('Waitlist submission failed', err);
+        alert('Submission failed. Please try again later.');
+      } finally {
+        btn.textContent = 'Request Access';
+        form.reset();
+      }
+    });
+  });
+  (function () {
+
+    const canvas = document.getElementById('bg-canvas1');
+
+    const ctx = canvas.getContext('2d');
+
+    let W, H, particles = [];
+
+    function resize() {
+
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+
+    }
+
+    resize();
+
+    window.addEventListener('resize', resize);
+
+    const NODE_COUNT = Math.min(
+      60,
+      Math.floor(window.innerWidth / 22)
+    );
+
+    const COLORS = [
+      '#2563eb',
+      '#38bdf8',
+      '#14b8a6',
+      '#6d28d9'
+    ];
+
+    const CONNECT_DIST = 160;
+
+    for (let i = 0; i < NODE_COUNT; i++) {
+
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 2.2 + 1,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        alpha: Math.random() * 0.5 + 0.15,
+      });
+
+    }
+
+    function draw() {
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Draw connections
+      for (let i = 0; i < particles.length; i++) {
+
+        for (let j = i + 1; j < particles.length; j++) {
+
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < CONNECT_DIST) {
+
+            const alpha = (1 - dist / CONNECT_DIST) * 0.18;
+
+            ctx.beginPath();
+
+            ctx.strokeStyle = `rgba(37,99,235,${alpha})`;
+
+            ctx.lineWidth = 0.8;
+
+            ctx.moveTo(
+              particles[i].x,
+              particles[i].y
+            );
+
+            ctx.lineTo(
+              particles[j].x,
+              particles[j].y
+            );
+
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw particles
+      for (const p of particles) {
+
+        ctx.beginPath();
+
+        ctx.arc(
+          p.x,
+          p.y,
+          p.r,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle =
+          p.color +
+          Math.round(p.alpha * 255)
+            .toString(16)
+            .padStart(2, '0');
+
+        ctx.fill();
+
+        // Update movement
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+
+  })();
 
   let timer = setInterval(autoAdvance, 1000);
   let resumeTimer = null;
